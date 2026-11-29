@@ -14,7 +14,7 @@ jobs:
     strategy:
       matrix:
         operating-system: [ 'ubuntu-latest' ]
-        php-version: [ '7.4', '8.3' ]
+        php-version: [ '8.2', '8.6' ]
 
     steps:
       - name: Checkout code
@@ -43,6 +43,10 @@ jobs:
       - name: Install dependencies with Composer
         run: |
           composer update --no-interaction --prefer-dist --no-progress ${{ matrix.composer-flags }}
+
+      - name: Install psalm
+        run: |
+          composer require --dev "vimeo/psalm:^7"
 
       - name: Run a static analysis with vimeo/psalm
         run: |

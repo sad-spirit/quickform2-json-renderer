@@ -121,7 +121,7 @@ class JsonRenderer extends Renderer
         $this->reset();
     }
 
-    public function reset(): void
+    public function reset(): self
     {
         $this->attributes  = [];
         $this->elements    = [];
@@ -132,6 +132,8 @@ class JsonRenderer extends Renderer
         $this->hasRequired = false;
         $this->rules       = [];
         $this->repeatJS    = new RepeatJavascriptBuilder();
+
+        return $this;
     }
 
     public function renderElement(Node $element): void
