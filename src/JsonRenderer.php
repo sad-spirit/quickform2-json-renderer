@@ -248,7 +248,7 @@ class JsonRenderer extends Renderer
      * an instance of {@see \HTML_QuickForm2_Container_Repeat_JavascriptBuilder} that will be replaced by
      * {@see RepeatJavascriptBuilder}. Everything else will cause an exception.
      */
-    public function setJavascriptBuilder(BaseJavascriptBuilder $builder = null): self
+    public function setJavascriptBuilder(?BaseJavascriptBuilder $builder = null): self
     {
         if (null !== $builder) {
             if ($builder instanceof BaseRepeatJavascriptBuilder) {

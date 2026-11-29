@@ -34,7 +34,9 @@ class RuleDecorator extends Rule
     {
         // Cannot simply access owner property, as it is redefined in Each rule -> Fatal error
         $owner = new \ReflectionProperty($decorated, 'owner');
-        $owner->setAccessible(true);
+        if (\PHP_VERSION_ID < 80100) {
+            $owner->setAccessible(true);
+        }
 
         $this->owner     = NodeDecoratorFactory::decorate($owner->getValue($decorated));
         $this->decorated = $decorated;
@@ -122,7 +124,9 @@ class RuleDecorator extends Rule
         $newInstance->config  = $this->config;
 
         $owner = $reflection->getProperty('owner');
-        $owner->setAccessible(true);
+        if (\PHP_VERSION_ID < 80100) {
+            $owner->setAccessible(true);
+        }
         $owner->setValue($newInstance, $this->owner);
 
         return $newInstance->getJavascriptCallback();

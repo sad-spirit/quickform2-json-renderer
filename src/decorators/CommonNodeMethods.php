@@ -261,7 +261,7 @@ trait CommonNodeMethods
         return $this->decorated->persistentFreeze($persistent);
     }
 
-    protected function setContainer(Container $container = null): void
+    protected function setContainer(?Container $container = null): void
     {
         throw new LogicException("Element modification is disallowed when building client-side rules");
     }

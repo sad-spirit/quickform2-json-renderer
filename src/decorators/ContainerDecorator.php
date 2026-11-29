@@ -64,7 +64,7 @@ class ContainerDecorator extends Container
         return $this->decorated->getElementsByName($name);
     }
 
-    public function insertBefore(Node $element, Node $reference = null): Node
+    public function insertBefore(Node $element, ?Node $reference = null): Node
     {
         throw new LogicException("Element modification is disallowed when building client-side rules");
     }

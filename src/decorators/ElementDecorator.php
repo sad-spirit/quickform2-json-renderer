@@ -16,6 +16,7 @@ namespace sad_spirit\html_quickform2\json_renderer\decorators;
 use HTML_QuickForm2_Element as Element;
 use HTML_QuickForm2_Element_Select as Select;
 use HTML_QuickForm2_JavascriptBuilder as JavascriptBuilder;
+use sad_spirit\html_quickform2\json_renderer\exceptions\BadMethodCallException;
 
 /**
  * A decorator for instances of Element used in Rules
@@ -54,9 +55,10 @@ class ElementDecorator extends Element
         } elseif (\method_exists($this->decorated, '__call')) {
             return $this->decorated->__call($method, $arguments);
         }
-        \trigger_error(
-            "Fatal error: Call to undefined method " . \get_class($this->decorated) . "::" . $method . "()",
-            \E_USER_ERROR
-        );
+        throw new BadMethodCallException(\sprintf(
+            'Call to undefined method %s::%s()',
+            \get_class($this->decorated),
+            $method
+        ));
     }
 }
